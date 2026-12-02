@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Zyklus</title>
+  <meta name="description" content="Privater Periodentracker mit Kinderwunsch-Planung. Alle Daten bleiben am Gerät.">
+  <meta name="theme-color" content="#fbf7f4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1b161d" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Zyklus">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="lock" class="lock" hidden></div>
+  <main id="view" class="view"></main>
+  <nav class="tabs" id="tabs">
+    <button data-tab="heute" class="on"><span class="ti">◉</span>Heute</button>
+    <button data-tab="kalender"><span class="ti">▦</span>Kalender</button>
+    <button data-tab="verlauf"><span class="ti">∿</span>Verlauf</button>
+    <button data-tab="mehr"><span class="ti">☰</span>Mehr</button>
+  </nav>
+  <div id="sheet" class="sheet" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="logik.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
