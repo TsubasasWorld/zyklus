@@ -111,7 +111,7 @@
 
   function viewOnboarding() {
     const t = L.todayStr();
-    return `<h1>Willkommen 👋</h1>
+    return `<h1>Willkommen</h1>
     <div class="card"><p>Diese App rechnet Periode, fruchtbare Tage und Eisprung aus. <b>Alle Daten bleiben auf diesem Handy</b>: kein Konto, kein Server, keine Werbung.</p></div>
     <div class="card">
       <div class="field"><span class="fl">Wann hat die letzte Periode begonnen?</span><input type="date" id="ob-start" max="${t}" value="${L.addDays(t, -10)}"></div>
@@ -185,10 +185,10 @@
 
   function tipFor(p) {
     const st = p.stats;
-    if (p.ovu.method === 'kalender' && !st.lutealLearned) return '💡 <b>Tipp:</b> Eisprung-Tests (LH) ab ca. 3 Tagen vor dem Fenster machen. Ein positiver Test verschiebt die Vorhersage automatisch auf den richtigen Tag.';
-    if (p.ovu.method === 'lh') return '💡 <b>Tipp:</b> Morgens vor dem Aufstehen Temperatur messen. Steigt sie 3 Tage über die 6 Werte davor, bestätigt die App den Eisprung.';
-    if (p.ovu.confirmed) return '✅ Eisprung in diesem Zyklus bestätigt. Die Periode wird über deine eigene Lutealphase berechnet' + (st.lutealLearned ? ` (${st.luteal} Tage, gelernt).` : '.');
-    return `💡 <b>Tipp:</b> Spinnbarer, eiweißartiger Zervixschleim zeigt die fruchtbarsten Tage an. Eintragen hilft beim nächsten Zyklus.`;
+    if (p.ovu.method === 'kalender' && !st.lutealLearned) return '<b>Tipp:</b> Eisprung-Tests (LH) ab ca. 3 Tagen vor dem Fenster machen. Ein positiver Test verschiebt die Vorhersage automatisch auf den richtigen Tag.';
+    if (p.ovu.method === 'lh') return '<b>Tipp:</b> Morgens vor dem Aufstehen Temperatur messen. Steigt sie 3 Tage über die 6 Werte davor, bestätigt die App den Eisprung.';
+    if (p.ovu.confirmed) return 'Eisprung in diesem Zyklus bestätigt. Die Periode wird über deine eigene Lutealphase berechnet' + (st.lutealLearned ? ` (${st.luteal} Tage, gelernt).` : '.');
+    return `<b>Tipp:</b> Spinnbarer, eiweißartiger Zervixschleim zeigt die fruchtbarsten Tage an. Eintragen hilft beim nächsten Zyklus.`;
   }
 
   function viewSchwanger(p) {
@@ -200,7 +200,7 @@
       [28, 'Beginn des letzten Drittels.'],
       [40, 'Errechneter Geburtstermin.'],
     ].sort((a, b) => a[0] - b[0]).filter((x) => x[0] >= pr.ssw - 1).slice(0, 3);
-    return `<h1>Schwanger 🤍</h1>
+    return `<h1>Schwanger</h1>
       <div class="card preg"><div class="big">${pr.weeks}+${pr.days}</div><div class="muted">${pr.ssw}. Schwangerschaftswoche · ${pr.trimester}. Drittel</div>
       <div class="status" style="margin-top:12px">Termin: ${fmt(pr.due)} ${pr.due.slice(0, 4)}</div><div class="sub">noch ${pr.toDue} Tage (nach Naegele, die Ärztin legt ihn per Ultraschall fest)</div></div>
       <h3>Als Nächstes</h3>${steps.map((s) => `<div class="card small"><b>SSW ${s[0]}:</b> ${esc(s[1])}</div>`).join('')}
@@ -253,7 +253,7 @@
     if (st.cycleSd !== null) reg = st.maxLen - st.minLen <= 7 ? `Regelmäßig: ${st.minLen}–${st.maxLen} Tage.` : `Unregelmäßig: ${st.minLen}–${st.maxLen} Tage. LH-Tests sind hier verlässlicher als der Kalender.`;
     if (chartCycle === null || chartCycle >= p.cycles.length) chartCycle = p.cycles.length - 1;
     const rows = cyc.map((c) => `<tr><td>${fmt(c.start, 'kurz')}</td><td>${c.length || `<span class="muted">läuft</span>`}</td><td>${c.periodLen}</td>
-      <td>${c.ovu ? `ZT ${L.diff(c.start, L.toStr(c.ovu.day)) + 1} ${c.ovu.confirmed ? '🌡️' : 'LH'}` : '–'}</td><td>${c.luteal || '–'}</td></tr>`).join('');
+      <td>${c.ovu ? `ZT ${L.diff(c.start, L.toStr(c.ovu.day)) + 1} ${c.ovu.confirmed ? 'Temp.' : 'LH'}` : '–'}</td><td>${c.luteal || '–'}</td></tr>`).join('');
     const opts = p.cycles.map((c, i) => `<option value="${i}" ${i === chartCycle ? 'selected' : ''}>Zyklus ab ${fmt(c.start, 'kurz')}</option>`).reverse().join('');
     return `<h1>Verlauf</h1>
       <div class="grid2">
@@ -327,7 +327,7 @@
     </div>
     <h3>Datenschutz</h3><div class="card">
       ${hasCrypto ? (pinOn
-        ? `<p class="small">🔒 PIN aktiv, Daten sind verschlüsselt (AES-256).</p><div class="quick" style="margin:0"><button class="btn sec" data-act="lockNow">Jetzt sperren</button><button class="btn ghost" data-act="pinOff">PIN entfernen</button></div>`
+        ? `<p class="small">PIN aktiv, Daten sind verschlüsselt (AES-256).</p><div class="quick" style="margin:0"><button class="btn sec" data-act="lockNow">Jetzt sperren</button><button class="btn ghost" data-act="pinOff">PIN entfernen</button></div>`
         : `<p class="small">Optional: PIN setzen. Die Daten werden dann verschlüsselt gespeichert. <b>PIN vergessen = Daten weg</b> (außer Backup).</p><button class="btn sec full" data-act="pinOn">PIN festlegen</button>`)
         : '<p class="small muted">Verschlüsselung braucht eine https-Adresse.</p>'}
     </div>
@@ -351,7 +351,7 @@
     const chipRow = (key, list, cls) => `<div class="chips" data-key="${key}">${list.map(([v, l]) => `<button class="chip ${String(e[key] ?? (key === 'flow' ? '0' : '')) === v ? 'on ' + (v && v !== '0' ? cls : 'none') : ''}" data-v="${v}">${l}</button>`).join('')}</div>`;
     const multi = (key, list) => `<div class="chips" data-multi="${key}">${list.map((v) => `<button class="chip ${(e[key] || []).includes(v) ? 'on' : ''}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div>`;
     const sh = $('#sheet');
-    sh.innerHTML = `<div class="in" role="dialog" aria-label="Tag eintragen"><div class="hd"><h2>${fmt(d)}</h2><button class="x" data-close aria-label="Schließen">✕</button></div>
+    sh.innerHTML = `<div class="in" role="dialog" aria-label="Tag eintragen"><div class="hd"><h2>${fmt(d)}</h2><button class="x" data-close aria-label="Schließen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
       <div class="field"><span class="fl">Blutung</span>${chipRow('flow', FLOW, 'p')}</div>
       <div class="field"><span class="fl">Basaltemperatur (°C, morgens vor dem Aufstehen)</span><input type="text" id="ed-temp" inputmode="decimal" autocomplete="off" placeholder="z. B. 36,45" value="${e.temp != null ? String(e.temp).replace(".", ",") : "" }"></div>
       <div class="field"><span class="fl">Eisprungtest (LH)</span>${chipRow('lh', [['', '–'], ['neg', 'negativ'], ['pos', 'positiv']], 'f')}</div>
@@ -414,7 +414,7 @@
   /* PIN-Dialoge */
   function pinSheet(title, onOk) {
     const sh = $('#sheet');
-    sh.innerHTML = `<div class="in"><div class="hd"><h2>${esc(title)}</h2><button class="x" data-close>✕</button></div>
+    sh.innerHTML = `<div class="in"><div class="hd"><h2>${esc(title)}</h2><button class="x" data-close><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
       <div class="field"><span class="fl">PIN (mind. 4 Ziffern)</span><input type="password" inputmode="numeric" id="pin1" autocomplete="new-password"></div>
       <div class="field"><span class="fl">PIN wiederholen</span><input type="password" inputmode="numeric" id="pin2" autocomplete="new-password"></div>
       <div class="err" id="pinerr"></div><button class="btn full" id="pinok">Festlegen</button></div>`;
@@ -431,7 +431,7 @@
 
   function showLock() {
     const lk = $('#lock');
-    lk.innerHTML = `<div class="box"><div style="font-size:2.4rem">🔒</div><h2>Zyklus ist gesperrt</h2>
+    lk.innerHTML = `<div class="box"><div><svg class="i xl" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div><h2>Zyklus ist gesperrt</h2>
       <input type="password" inputmode="numeric" id="unpin" autocomplete="current-password" aria-label="PIN">
       <div class="err" id="unerr"></div><button class="btn full" id="unok">Entsperren</button>
       <button class="btn ghost full" id="unreset" style="margin-top:28px">PIN vergessen? Alles zurücksetzen</button></div>`;
@@ -514,7 +514,7 @@
     on('pct', (e) => { state.settings.showPct = e.target.checked; save(); });
     on('clen', (e) => { const n = parseInt(e.target.value, 10); if (n >= 20 && n <= 45) { state.settings.cycleLen = n; save(); } });
     on('plen', (e) => { const n = parseInt(e.target.value, 10); if (n >= 2 && n <= 10) { state.settings.periodLen = n; save(); } });
-    on('folic', (e) => { const t = L.todayStr(); setEntry(t, Object.assign({}, entry(t), { folic: e.target.checked })); save(); toast(e.target.checked ? 'Folsäure abgehakt ✓' : 'Folsäure zurückgesetzt'); });
+    on('folic', (e) => { const t = L.todayStr(); setEntry(t, Object.assign({}, entry(t), { folic: e.target.checked })); save(); toast(e.target.checked ? 'Folsäure abgehakt' : 'Folsäure zurückgesetzt'); });
     on('chartsel', (e) => { chartCycle = Number(e.target.value); $('#chart').innerHTML = tempChart(p, p.cycles[chartCycle]); });
     on('importfile', async (e) => {
       const f = e.target.files[0]; if (!f) return;
